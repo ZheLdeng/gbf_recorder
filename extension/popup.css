@@ -1,0 +1,5 @@
+body{width:200px;margin:0;padding:12px;display:grid;gap:8px;background:#101720;font:14px/1.5 system-ui}
+button{padding:10px;color:#edf6ff;background:#233649;border:1px solid #45617b;border-radius:6px;font:inherit;cursor:pointer}
+button:hover{background:#295565}button:disabled{color:#7d8fa0;background:#1a2632;border-color:#2c3e4f;cursor:default}
+#record:enabled{border-color:#5ac6c1}#record.on{background:#7c2636;border-color:#d0596f}
+p{margin:0;font-size:12px;color:#ffc08a}[hidden]{display:none}

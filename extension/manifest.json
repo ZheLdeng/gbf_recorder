@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "name": "GBF 战斗记录器",
+  "version": "2.0.0",
+  "description": "手动开始录制，记下游戏页面已经收到的配队和战斗数据，只保存在本机，不发送请求。",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "action": {
+    "default_title": "GBF 战斗记录器",
+    "default_popup": "popup.html"
+  },
+  "side_panel": {"default_path": "panel.html"},
+  "background": {"service_worker": "background.js"},
+  "options_page": "records.html",
+  "content_scripts": [
+    {
+      "matches": ["*://game.granbluefantasy.jp/*", "*://gbf.game.mbga.jp/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self' https://prd-game-a-granbluefantasy.akamaized.net"
+  }
+}

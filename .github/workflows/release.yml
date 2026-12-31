@@ -1,0 +1,22 @@
+# 推送 v* 标签时：跑测试、核对版本号、打包、建 Release
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # browser.cjs 要装浏览器，只在本机跑
+      - run: for t in tests/*.cjs; do case "$t" in */browser.cjs) ;; *) node "$t" || exit 1 ;; esac; done
+      - run: test "v$(node -p "require('./extension/manifest.json').version")" = "$GITHUB_REF_NAME"
+      - run: ./scripts/package.sh
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes-file release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

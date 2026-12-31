@@ -1,0 +1,5 @@
+dist/
+node_modules/
+# 录制和导出的文件含角色名和配队，不要提交
+GBF-*.json
+GBF-*.txt
